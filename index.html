@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forkify</title>
+    <link rel="stylesheet" href="src/sass/main.scss" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <img src="src/img/logo.png" alt="Logo" class="header__logo" />
+        <form class="search">
+          <input
+            type="text"
+            class="search__field"
+            placeholder="Search over 1,000,000 recipes..."
+          />
+          <button class="btn search__btn">
+            <span>Search</span>
+          </button>
+        </form>
+      </header>
+      <div class="search-results"></div>
+      <div class="bookmarks"></div>
+      
+      <!-- Add Recipe Button -->
+      <nav class="nav">
+        <button class="nav__btn nav__btn--add-recipe">
+          <svg>
+            <use href="src/img/icons.svg#icon-edit"></use>
+          </svg>
+          <span>Add recipe</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div class="recipe-overlay hidden"></div>
+    <div class="recipe-window hidden">
+      <button class="btn--close-recipe">&times;</button>
+      <div class="recipe"></div>
+    </div>
+
+    <!-- Add Recipe Modal -->
+    <div class="overlay hidden"></div>
+    <div class="add-recipe-window hidden">
+      <button class="btn--close-modal">&times;</button>
+      <form class="upload"></form>
+    </div>
+
+    <script type="module" src="src/js/controller.js"></script>
+  </body>
+</html>
+

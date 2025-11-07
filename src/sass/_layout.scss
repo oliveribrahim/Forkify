@@ -1,0 +1,184 @@
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  grid-template-rows: $header-height 1fr;
+  gap: $spacing-lg;
+  min-height: 100vh;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: $spacing-md;
+  }
+}
+
+.header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background-color: $color-white;
+  border-bottom: 1px solid $color-border;
+  border-radius: $border-radius;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-md;
+
+  @media (max-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm;
+  }
+
+  &__logo {
+    height: 4rem;
+    width: auto;
+    flex-shrink: 0;
+
+    @media (max-width: 768px) {
+      height: 2.5rem;
+    }
+
+    @media (max-width: 480px) {
+      height: 2rem;
+    }
+  }
+}
+
+.search-results {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 768px) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+// Recipe Modal (removed from grid, now absolute positioned)
+.recipe-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  transition: opacity 0.3s, visibility 0.3s;
+  opacity: 1;
+  visibility: visible;
+  display: block; // Override .hidden display: none
+
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+    display: block; // Keep display: block for transitions
+    pointer-events: none; // Prevent interaction when hidden
+  }
+}
+
+.recipe-window {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 90%;
+  max-width: 100rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: $color-white;
+  border-radius: $border-radius;
+  padding: $spacing-lg;
+  box-shadow: $shadow-lg;
+  z-index: 1001;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  opacity: 1;
+  visibility: visible;
+  display: block; // Override .hidden display: none
+
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.9);
+    display: block; // Keep display: block for transitions
+    pointer-events: none; // Prevent interaction when hidden
+  }
+
+  @media (max-width: 768px) {
+    width: 95%;
+    max-height: 95vh;
+    padding: $spacing-md;
+  }
+
+  .recipe {
+    position: relative;
+  }
+}
+
+.btn--close-recipe {
+  position: absolute;
+  top: $spacing-md;
+  right: $spacing-md;
+  font-size: 3rem;
+  line-height: 1;
+  color: $color-text;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+  z-index: 1002;
+
+  &:hover {
+    background-color: $color-bg;
+    color: $color-primary;
+    transform: rotate(90deg);
+  }
+}
+
+
+.bookmarks {
+  grid-column: 1;
+  grid-row: 2;
+  background-color: $color-white;
+  border-radius: $border-radius;
+  padding: $spacing-md;
+  box-shadow: $shadow-sm;
+  height: fit-content;
+  position: sticky;
+  top: $spacing-md;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+
+  @media (max-width: 768px) {
+    grid-column: 1;
+    grid-row: 3;
+    position: static;
+  }
+
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-20px);
+    pointer-events: none;
+    // Override display: none from general .hidden class to allow transitions
+    display: block !important;
+  }
+}
+
